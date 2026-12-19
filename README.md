@@ -11,11 +11,11 @@ theme that feels like yours. Free, private, no account, no tracking.
 [العربية](README.ar.md) · [Deutsch](README.de.md) · **English** ·
 [Privacy](PRIVACY.md) · [📸 Illustrated guide](docs/INSTALL_GUIDE.md) · [Architecture](docs/ARCHITECTURE.md)
 
-![Youth theme](docs/images/theme-youth.png)
+![PDF Library — classified shelves, safe selection, storage and three languages](docs/images/theme-youth.png)
 
 | Anime sakura night | PC Gaming neon | Classic library |
 | --- | --- | --- |
-| ![Anime theme](docs/images/theme-anime.png) | ![Gaming theme](docs/images/theme-gaming.png) | ![Classic theme](docs/images/theme-classic.png) |
+| ![Anime night — bring your own hero as a local-only background](docs/images/theme-anime.png) | ![PC Gaming — themes that reshape cards, spines and shelves](docs/images/theme-gaming.png) | ![Classic library — PDF reader that opens like a book](docs/images/theme-classic.png) |
 
 </div>
 
@@ -68,7 +68,7 @@ You find things with your eyes, not by opening ten PDFs.
   It is shrunk locally and stored **only on your device**; it is never
   uploaded to any server. (You are responsible for the rights to your image.)
 
-  ![Your own background](docs/images/theme-custom-bg.png)
+  ![Your own background — photo, hero or artwork, stored only on your device](docs/images/theme-custom-bg.png)
 - **🌍 Three languages, automatic by device** — العربية (RTL), English,
   Deutsch. First run detects your browser/device language (`ar*` → Arabic,
   `de*` → German, anything else → English); your manual choice always wins
