@@ -176,7 +176,8 @@ const thumbObserver = new IntersectionObserver(entries => {
     if (!e.isIntersecting) continue;
     thumbObserver.unobserve(e.target);
     const i = +e.target.dataset.page, c = e.target.querySelector('canvas');
-    if (!pdf || !c || c.width > 0) continue;
+    if (!pdf || !c || c.dataset.rendered) continue;
+    c.dataset.rendered = '1';
     pdf.getPage(i).then(async p => {
       const vp = p.getViewport({ scale: 0.22 });
       c.width = vp.width; c.height = vp.height;
@@ -190,7 +191,7 @@ async function buildThumbs() {
   for (let i = 1; i <= total; i++) {
     const div = document.createElement('div');
     div.className = 'thumb'; div.dataset.page = i;
-    const c = document.createElement('canvas');
+    const c = document.createElement('canvas'); c.width = 0; c.height = 0;
     const s = document.createElement('span'); s.textContent = i;
     div.append(c, s);
     div.addEventListener('click', () => goTo(i));

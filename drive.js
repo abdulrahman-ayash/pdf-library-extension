@@ -609,8 +609,9 @@
       const btn = [...document.querySelectorAll('button,[role="button"],[role="menuitem"]')]
         .filter(el => !(overlay && overlay.contains(el)))
         .find(el => patterns[action].test((el.getAttribute('aria-label')||el.textContent||'').trim()));
-      const selCount = document.querySelectorAll('[data-id][aria-selected="true"]').length;
-      if (btn && selCount >= items.length) { clearInterval(iv); btn.click(); selectedIds.clear(); state.selectMode=false; harvestedByPath.clear(); }
+      const driveSelIds = new Set([...document.querySelectorAll('[data-id][aria-selected="true"]')].map(el => el.getAttribute('data-id')));
+      const exactMatch = driveSelIds.size === items.length && items.every(i => driveSelIds.has(i.id));
+      if (btn && exactMatch) { clearInterval(iv); btn.click(); selectedIds.clear(); state.selectMode=false; harvestedByPath.clear(); }
       else if (btn && tries > 8) { clearInterval(iv); open(); const prog=overlay?.querySelector('.mk-progress');
         if (prog) { prog.hidden=false; prog.textContent=L().actionMissing; setTimeout(()=>{prog.hidden=true;},6000); } }
       else if (++tries > 20) { clearInterval(iv); open(); const prog=overlay?.querySelector('.mk-progress');
