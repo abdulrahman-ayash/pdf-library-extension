@@ -669,6 +669,116 @@
       : `<path d="${d}"/>`).join('');
     return `<svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="currentColor" aria-hidden="true">${paths}</svg>`;
   }
+  // ===== قائمة الإجراءات السريعة (ثلاث نقاط على كل بطاقة) =====
+  // بلا أي صلاحية إضافية: فتح/نسخ فقط، والرابط يُبنى من معرّف Drive الحقيقي
+  // أو من رابط Drive نفسه بعد التحقق من أصله، فلا تُفتح روابط غريبة.
+  let quickMenuEl = null, quickMenuBtn = null;
+  function itemUrl(item) {
+    const id = String(item?.id || '');
+    const validId = /^[\w-]{10,}$/.test(id);
+    if (item?.isFolder || /\/folders\//.test(item?.href || ''))
+      return validId ? location.origin + '/drive/folders/' + id : '';
+    if (validId) return 'https://drive.google.com/file/d/' + id + '/view';
+    try {
+      const u = new URL(item?.href || '', location.href);
+      return u.origin === location.origin || u.origin === 'https://drive.google.com' ? u.href : '';
+    } catch (e) { return ''; }
+  }
+  function quickToast(msg) {
+    const prog = overlay?.querySelector('.mk-progress');
+    if (!prog) return;
+    prog.hidden = false; prog.textContent = msg;
+    clearTimeout(quickToast._t);
+    quickToast._t = setTimeout(() => { prog.hidden = true; }, 3500);
+  }
+  async function copyText(text, okMsg) {
+    try {
+      if (navigator.clipboard?.writeText) await navigator.clipboard.writeText(text);
+      else {
+        const ta = document.createElement('textarea');
+        ta.value = text; ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        const ok = document.execCommand && document.execCommand('copy');
+        ta.remove();
+        if (!ok) throw new Error('copy');
+      }
+      quickToast(okMsg);
+    } catch (e) { quickToast(L().copyFailed); }
+  }
+  function closeQuickMenu(restoreFocus) {
+    if (!quickMenuEl) return;
+    quickMenuEl.remove(); quickMenuEl = null;
+    if (quickMenuBtn) quickMenuBtn.setAttribute('aria-expanded', 'false');
+    if (restoreFocus && quickMenuBtn?.isConnected) quickMenuBtn.focus();
+    quickMenuBtn = null;
+  }
+  function openQuickMenu(item, btn) {
+    hidePreview();
+    if (quickMenuEl && quickMenuBtn === btn) { closeQuickMenu(true); return; }
+    closeQuickMenu(false);
+    const url = itemUrl(item);
+    const menu = document.createElement('div');
+    menu.className = 'mk-quick-menu'; menu.setAttribute('role', 'menu');
+    menu.dir = L().dir; menu.lang = prefs.lang;
+    menu.setAttribute('aria-label', L().quickActions + ': ' + item.name);
+    const head = document.createElement('div');
+    head.className = 'mk-quick-head'; head.dir = 'auto'; head.textContent = item.name;
+    menu.appendChild(head);
+    const actions = [
+      ['openNewTab', () => { if (url) window.open(url, '_blank', 'noopener'); }],
+      ['copyLink', () => copyText(url, L().linkCopied)],
+      ['copyName', () => copyText(item.name, L().nameCopied)],
+      ['openOriginalPreview', () => {
+        if (!url) return;
+        close(false);
+        window.location.href = url;
+      }]
+    ];
+    for (const [key, run] of actions) {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'mk-quick-item mk-quick-' + key;
+      b.setAttribute('role', 'menuitem'); b.textContent = L()[key];
+      if ((key === 'openNewTab' || key === 'copyLink' || key === 'openOriginalPreview') && !url) b.disabled = true;
+      b.addEventListener('click', e => { e.stopPropagation(); closeQuickMenu(false); run(); });
+      menu.appendChild(b);
+    }
+    menu.addEventListener('keydown', e => {
+      const items = [...menu.querySelectorAll('.mk-quick-item:not(:disabled)')];
+      const i = items.indexOf(document.activeElement);
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        const next = e.key === 'ArrowDown' ? (i + 1) % items.length : (i - 1 + items.length) % items.length;
+        items[next]?.focus();
+      } else if (e.key === 'Home') { e.preventDefault(); items[0]?.focus(); }
+      else if (e.key === 'End') { e.preventDefault(); items[items.length - 1]?.focus(); }
+    });
+    (overlay || document.body).appendChild(menu);
+    quickMenuEl = menu; quickMenuBtn = btn;
+    btn.setAttribute('aria-expanded', 'true');
+    const r = btn.getBoundingClientRect();
+    const mw = menu.offsetWidth || 260, mh = menu.offsetHeight || 240;
+    const rtl = L().dir === 'rtl';
+    let left = rtl ? r.right - mw : r.left;
+    left = Math.max(12, Math.min(left, window.innerWidth - mw - 12));
+    let top = r.bottom + 8;
+    if (top + mh > window.innerHeight - 12) top = Math.max(12, r.top - mh - 8);
+    menu.style.left = left + 'px'; menu.style.top = top + 'px';
+    menu.querySelector('.mk-quick-item:not(:disabled)')?.focus();
+  }
+  // إغلاق القائمة بالنقر خارجها أو Escape (قبل إغلاق اللوحة/المكتبة)
+  document.addEventListener('click', e => {
+    if (quickMenuEl && !quickMenuEl.contains(e.target) && e.target !== quickMenuBtn && !quickMenuBtn?.contains(e.target))
+      closeQuickMenu(false);
+  }, true);
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && quickMenuEl) { e.preventDefault(); e.stopPropagation(); closeQuickMenu(true); }
+  }, true);
+  window.addEventListener('resize', () => closeQuickMenu(false));
+  document.addEventListener('scroll', e => {
+    if (quickMenuEl && e.target !== quickMenuEl && !quickMenuEl.contains(e.target)) closeQuickMenu(false);
+  }, true);
+
   function bookCard(item) {
     const cat = catOf(item.cat);
     const card = document.createElement('button');
@@ -710,7 +820,17 @@
     card.addEventListener('mouseleave', hidePreview);
     card.addEventListener('focus', () => showPreview(item, card));
     card.addEventListener('blur', hidePreview);
-    return card;
+    const wrap = document.createElement('div');
+    wrap.className = 'mk-book-wrap';
+    const dots = document.createElement('button');
+    dots.type = 'button'; dots.className = 'mk-quick-btn'; dots.textContent = '⋯';
+    dots.title = L().quickActions; dots.setAttribute('aria-label', L().quickActions + ': ' + item.name);
+    dots.setAttribute('aria-haspopup', 'menu'); dots.setAttribute('aria-expanded', 'false');
+    dots.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); openQuickMenu(item, dots); });
+    dots.addEventListener('mouseenter', hidePreview);
+    dots.addEventListener('focus', hidePreview);
+    wrap.append(card, dots);
+    return wrap;
   }
 
   let previewEl = null, previewTimer = null;
@@ -817,6 +937,7 @@
   }
   function render(force) {
     if (!overlay || overlay.hidden) return;
+    closeQuickMenu(false);
     const all = collectItems();
     // بصمة المحتوى والحالة: تغيّرات DOM غير ذات الصلة لا تعيد بناء الرفوف ولا تحميل المصغرات
     const key = [state.filter, state.cat, state.sort, state.view, prefs.lang, prefs.thumbs, prefs.shelfOrder,
@@ -1027,7 +1148,7 @@
     box.querySelector('.mk-auto-ask-no').addEventListener('click', () => decide(false));
   }
   function close(userInitiated) {
-    hidePreview();
+    hidePreview(); closeQuickMenu(false);
     if (userInitiated) sessionSuppressed = true;
     if (overlay) overlay.hidden = true;
   }

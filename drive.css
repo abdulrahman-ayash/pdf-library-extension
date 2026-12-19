@@ -436,3 +436,23 @@ html.maktaba-skin [role="row"]:hover{background:rgba(0,199,198,.10)!important}
 #maktaba-overlay .mk-panel{max-width:100%;box-sizing:border-box}
 #maktaba-overlay .mk-settings label{flex:1 1 220px;min-width:0}
 #maktaba-overlay .mk-settings select{max-width:100%}
+
+/* قائمة الإجراءات السريعة: زر ثلاث نقاط على كل بطاقة + قائمة ثابتة الموضع */
+#maktaba-overlay .mk-book-wrap{position:relative;display:flex;justify-content:center;min-width:0}
+#maktaba-overlay .mk-quick-btn{position:absolute;top:6px;inset-inline-start:6px;z-index:5;width:34px;height:34px;
+ border-radius:50%;border:1.5px solid rgba(255,255,255,.55);background:rgba(10,8,28,.72);color:#fff;
+ font-size:20px;font-weight:900;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;
+ box-shadow:0 4px 12px rgba(0,0,0,.45);backdrop-filter:blur(4px);font-family:inherit}
+#maktaba-overlay .mk-quick-btn:hover,#maktaba-overlay .mk-quick-btn:focus-visible{background:var(--accent);transform:translateY(-1px)}
+#maktaba-overlay .mk-quick-menu{position:fixed;z-index:2147483003;width:min(280px,calc(100vw - 24px));box-sizing:border-box;
+ background:#17142f;color:#f1efff;border:1.5px solid rgba(255,255,255,.24);border-radius:16px;padding:8px;
+ box-shadow:0 24px 54px rgba(0,0,0,.6);font-family:inherit;text-align:start}
+#maktaba-overlay .mk-quick-head{font-size:13.5px;font-weight:800;color:#b9b3dd;padding:7px 10px 9px;
+ white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-bottom:1px solid rgba(255,255,255,.14);margin-bottom:6px}
+#maktaba-overlay .mk-quick-item{display:block;width:100%;box-sizing:border-box;text-align:start;background:none;border:0;
+ color:#f1efff;font-family:inherit;font-size:15px;font-weight:700;padding:11px 12px;border-radius:10px;cursor:pointer;white-space:nowrap}
+#maktaba-overlay .mk-quick-item:hover:not(:disabled),#maktaba-overlay .mk-quick-item:focus-visible:not(:disabled){background:rgba(255,255,255,.13);outline:none}
+#maktaba-overlay .mk-quick-item:disabled{opacity:.45;cursor:not-allowed}
+
+# وضع التحديد: خانة التحديد أعلى البطاقة، فتنزل النقاط تحتها
+#maktaba-overlay .mk-book-wrap:has(.mk-check-box) .mk-quick-btn{top:46px}
