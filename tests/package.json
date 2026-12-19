@@ -1,0 +1,11 @@
+{
+  "name": "pdf-library-extension-tests",
+  "private": true,
+  "description": "jsdom simulation tests for PDF Library (themes, custom background, language, auto-open, file-type icons, permissions)",
+  "scripts": {
+    "test": "node themes-background.test.js && node language.test.js && node auto-open.test.js && node file-types.test.js && node navigation-map.test.js && node data-foundation.test.js && node section-navigation.test.js && node language-switch.test.js && node i18n.test.js && node quick-actions.test.js"
+  },
+  "devDependencies": {
+    "jsdom": "^25.0.1"
+  }
+}
