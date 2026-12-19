@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-i18n="viewerTitle">PDF Library</title>
+<link rel="stylesheet" href="viewer.css">
+</head>
+<body data-theme="paper">
+<header id="toolbar">
+  <div class="brand">📚 <span id="docTitle" data-i18n="viewerTitle">PDF Library</span></div>
+  <nav class="tools">
+    <button id="btnOutline" title="Contents" data-i18n-title="viewerOutline">☰ <span data-i18n="viewerOutline">Contents</span></button>
+    <button id="btnThumbs" title="Thumbnails" data-i18n-title="viewerThumbs">▦</button>
+    <button id="btnPrev" title="Previous" data-i18n-title="viewerPrev">‹</button>
+    <span class="pagebox"><input id="pageInput" type="number" min="1" value="1"> / <span id="pageTotal">–</span></span>
+    <button id="btnNext" title="Next" data-i18n-title="viewerNext">›</button>
+    <button id="btnZoomOut" title="Zoom out" data-i18n-title="viewerZoomOut">−</button>
+    <span id="zoomLabel" data-i18n="viewerFit">Fit</span>
+    <button id="btnZoomIn" title="Zoom in" data-i18n-title="viewerZoomIn">+</button>
+    <button id="btnSpread" title="Two-page spread" data-i18n-title="viewerSpreadTitle">📖 <span data-i18n="viewerSpread">Two pages</span></button>
+    <button id="btnTheme" title="Mode" data-i18n-title="viewerTheme">🌙</button>
+    <button id="btnOpen" title="Open file" data-i18n-title="viewerOpenTitle">📂 <span data-i18n="viewerOpen">Open</span></button>
+  </nav>
+  <div class="searchbox">
+    <input id="searchInput" type="search" placeholder="Search…" data-i18n-ph="viewerSearchPh">
+    <button id="btnSearch" data-i18n="viewerSearch">Search</button>
+    <span id="searchInfo"></span>
+  </div>
+</header>
+<div id="progressWrap"><div id="progressBar"></div></div>
+
+<main id="layout">
+  <aside id="sidebar" hidden>
+    <div id="coverBox">
+      <canvas id="coverCanvas"></canvas>
+      <div id="coverTitle"></div>
+      <div id="coverMeta"></div>
+    </div>
+    <h3 data-i18n="viewerOutlineHead">Book contents</h3>
+    <div id="outline"><p class="muted" data-i18n="viewerNoOutline">No bookmarks.</p></div>
+    <h3 id="searchHead" hidden data-i18n="viewerSearchHead">Search results</h3>
+    <div id="searchResults"></div>
+  </aside>
+  <aside id="thumbs" hidden></aside>
+  <section id="stage">
+    <div id="dropHint">
+      <div class="shelf">📚</div>
+      <h2 data-i18n="viewerReady">Your library is ready</h2>
+      <p class="credit">By Abdul Rahman Ayash, made with Muse</p>
+      <p data-i18n="viewerReadyBody">Drop a PDF here.</p>
+      <button id="btnOpen2" data-i18n="viewerChoose">Choose a PDF file</button>
+    </div>
+    <div id="book" hidden></div>
+    <div id="status" hidden></div>
+  </section>
+</main>
+<footer id="footbar"><span id="footInfo"></span><span class="credit">By Abdul Rahman Ayash, made with Muse</span></footer>
+<input type="file" id="filePicker" accept="application/pdf,.pdf" hidden>
+<script src="i18n.js"></script>
+<script type="module" src="viewer.js"></script>
+</body>
+</html>

@@ -1,0 +1,438 @@
+/* مكتبة PDF v3 — تصميم احترافي: ثيمات ذات هوية، أغلفة بمصغرات محتوى، RTL/LTR سليم
+   من إعداد عبدالرحمن عياش، صُنعت بالتعاون مع Muse */
+html.maktaba-skin body{font-size:16.5px!important}
+html.maktaba-skin [role="row"]{min-height:60px!important;font-size:16px!important}
+html.maktaba-skin [role="row"]:hover{background:rgba(0,199,198,.10)!important}
+#maktaba-btn{position:fixed;bottom:24px;inset-inline-start:24px;z-index:2147483000;display:flex;align-items:center;gap:9px;
+ background:linear-gradient(135deg,#241b4d,#4c2fb3 55%,#0e7490);color:#fff;border:1px solid rgba(255,255,255,.35);
+ border-radius:999px;padding:13px 22px;font-size:16.5px;font-weight:800;cursor:pointer;
+ box-shadow:0 14px 34px rgba(10,6,40,.5),inset 0 1px 0 rgba(255,255,255,.35);
+ font-family:"Segoe UI",system-ui,Tahoma,sans-serif;transition:transform .18s,box-shadow .18s}
+#maktaba-btn:hover{transform:translateY(-3px);box-shadow:0 20px 42px rgba(10,6,40,.55),0 0 0 4px rgba(124,92,255,.25)}
+
+/* ===== الثيمات: كل ثيم هوية كاملة، ألوان مدروسة غير فاقعة ===== */
+#maktaba-overlay{ /* شبابي: كحلي عميق + بنفسجي + سماوي */
+ --bg:#12102b;--bg2:#1d1845;--panel:rgba(255,255,255,.06);--panel2:rgba(255,255,255,.10);
+ --text:#f1efff;--sub:#b9b3dd;--title:#fff;--accent:#8b7cf6;--accent2:#38bdf8;--accent3:#f472b6;
+ --plank1:#5b4bb0;--plank2:#3d2f7d;--plank3:#241b52;--radius:16px;--glow:rgba(139,124,246,.45);
+ --pattern:radial-gradient(900px 460px at 88% -120px,rgba(139,124,246,.35),transparent 60%),radial-gradient(760px 420px at 6% -60px,rgba(56,189,248,.22),transparent 60%),radial-gradient(600px 380px at 55% 110%,rgba(244,114,182,.14),transparent 60%);
+ --card-w:150px;--card-h:212px;--row-min:182px;--gap:26px 20px}
+#maktaba-overlay[data-theme="anime"]{ /* أنمي: ليل بنفسجي، ساكورا، خطوط سرعة خفيفة */
+ --bg:#1a1433;--bg2:#2a1e52;--panel:rgba(255,214,232,.07);--panel2:rgba(255,214,232,.13);
+ --text:#fdf2f8;--sub:#d8c7ee;--accent:#f9a8c9;--accent2:#a78bfa;--accent3:#7dd3fc;
+ --plank1:#7c5cbf;--plank2:#553d8f;--plank3:#38265f;--radius:20px;--glow:rgba(249,168,201,.5);
+ --pattern:radial-gradient(820px 440px at 90% -110px,rgba(249,168,201,.32),transparent 60%),radial-gradient(700px 400px at 4% -40px,rgba(125,211,252,.25),transparent 60%),radial-gradient(circle at 18% 22%,rgba(255,183,213,.5) 0 3px,transparent 4px),radial-gradient(circle at 78% 14%,rgba(255,183,213,.45) 0 2.5px,transparent 3.5px),radial-gradient(circle at 62% 30%,rgba(255,255,255,.5) 0 2px,transparent 3px),radial-gradient(circle at 34% 10%,rgba(255,183,213,.4) 0 2px,transparent 3px),repeating-linear-gradient(115deg,transparent 0 90px,rgba(255,255,255,.025) 90px 92px)}
+#maktaba-overlay[data-theme="cinema"]{ /* سينمائي: أسود دافئ وذهبي، شريط فيلم */
+ --bg:#0c0a09;--bg2:#1c1917;--panel:rgba(245,197,24,.05);--panel2:rgba(245,197,24,.10);
+ --text:#f5efe0;--sub:#c9bda3;--title:#f5c518;--accent:#d4a017;--accent2:#b91c1c;--accent3:#f5c518;
+ --plank1:#8a6d1f;--plank2:#5c470f;--plank3:#33270a;--radius:10px;--glow:rgba(212,160,23,.45);
+ --pattern:radial-gradient(1100px 480px at 50% -160px,rgba(245,197,24,.20),transparent 62%),linear-gradient(90deg,rgba(185,28,28,.16),transparent 26%,transparent 74%,rgba(185,28,28,.16)),repeating-linear-gradient(90deg,transparent 0 46px,rgba(255,255,255,.03) 46px 58px)}
+#maktaba-overlay[data-theme="gaming"]{ /* PC Gaming: نيون قوي مضبوط، شبكة منظور ومشهد مدينة في طبقة mk-bg */
+ --bg:#07071a;--bg2:#0d0b2e;--panel:rgba(0,255,204,.05);--panel2:rgba(0,255,204,.10);
+ --text:#e6fff7;--sub:#9be8d8;--title:#5eead4;--accent:#2dd4bf;--accent2:#e879f9;--accent3:#818cf8;
+ --plank1:#0f766e;--plank2:#115e59;--plank3:#042f2e;--radius:10px;--glow:rgba(45,212,191,.5);
+ --pattern:radial-gradient(820px 420px at 88% -110px,rgba(232,121,249,.22),transparent 60%),radial-gradient(720px 400px at 6% -50px,rgba(45,212,191,.20),transparent 60%),linear-gradient(rgba(45,212,191,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(45,212,191,.06) 1px,transparent 1px);
+ background-size:auto,auto,44px 44px,44px 44px}
+#maktaba-overlay[data-theme="girls"]{--bg:#2a1220;--bg2:#3d1a2e;--panel:rgba(255,182,213,.07);--panel2:rgba(255,182,213,.13);--text:#fff1f6;--sub:#e3b7cb;--accent:#f78fb8;--accent2:#c084fc;--accent3:#fda4af;--plank1:#a04a72;--plank2:#74304f;--plank3:#4a1e33;--radius:22px;--glow:rgba(247,143,184,.45);
+ --pattern:radial-gradient(820px 440px at 90% -110px,rgba(247,143,184,.28),transparent 60%),radial-gradient(680px 380px at 4% -40px,rgba(192,132,252,.22),transparent 60%)}
+#maktaba-overlay[data-theme="men"]{--bg:#070d18;--bg2:#0e1728;--panel:rgba(148,184,220,.06);--panel2:rgba(148,184,220,.11);--text:#e8eef7;--sub:#9db0c7;--accent:#d97706;--accent2:#64748b;--accent3:#38bdf8;--plank1:#5b4326;--plank2:#3d2c17;--plank3:#211708;--radius:10px;--glow:rgba(217,119,6,.4);
+ --pattern:radial-gradient(980px 440px at 50% -150px,rgba(56,189,248,.16),transparent 62%),linear-gradient(180deg,rgba(217,119,6,.10),transparent 42%)}
+#maktaba-overlay[data-theme="kids"]{--bg:#172554;--bg2:#1e3a8a;--panel:rgba(255,255,255,.09);--panel2:rgba(255,255,255,.15);--text:#eff6ff;--sub:#bfdbfe;--accent:#fbbf24;--accent2:#34d399;--accent3:#f472b6;--plank1:#0e7490;--plank2:#155e75;--plank3:#083344;--radius:26px;--glow:rgba(251,191,36,.45);
+ --pattern:radial-gradient(700px 380px at 90% -90px,rgba(251,191,36,.30),transparent 60%),radial-gradient(620px 360px at 5% -40px,rgba(52,211,153,.28),transparent 60%),radial-gradient(circle at 25% 18%,rgba(255,255,255,.55) 0 3px,transparent 4px),radial-gradient(circle at 70% 26%,rgba(244,114,182,.6) 0 3px,transparent 4px)}
+#maktaba-overlay[data-theme="rose"]{--bg:#26060f;--bg2:#3d0a1a;--panel:rgba(253,164,175,.07);--panel2:rgba(253,164,175,.13);--text:#fff1f2;--sub:#e7b3bc;--accent:#fb7185;--accent2:#e11d48;--accent3:#fda4af;--plank1:#9f2447;--plank2:#6d1730;--plank3:#420d1d;--radius:20px;--glow:rgba(251,113,133,.45);
+ --pattern:radial-gradient(820px 440px at 90% -110px,rgba(251,113,133,.26),transparent 60%),radial-gradient(660px 380px at 4% -40px,rgba(225,29,72,.20),transparent 60%)}
+#maktaba-overlay[data-theme="blue"]{--bg:#04182e;--bg2:#072a4d;--panel:rgba(125,211,252,.07);--panel2:rgba(125,211,252,.13);--text:#e0f2fe;--sub:#a5c8e4;--accent:#38bdf8;--accent2:#0284c7;--accent3:#2dd4bf;--plank1:#0369a1;--plank2:#075985;--plank3:#082f49;--radius:16px;--glow:rgba(56,189,248,.45);
+ --pattern:radial-gradient(940px 460px at 88% -120px,rgba(56,189,248,.30),transparent 60%),radial-gradient(720px 400px at 6% -50px,rgba(45,212,191,.20),transparent 60%)}
+#maktaba-overlay[data-theme="classic"]{ /* مكتبة خشبية دافئة */
+ --bg:#1d130b;--bg2:#2e1f13;--panel:rgba(255,233,189,.06);--panel2:rgba(255,233,189,.11);
+ --text:#f7ecd7;--sub:#d3bd97;--title:#ffe9bd;--accent:#c08a4a;--accent2:#7c5227;--accent3:#2dd4bf;
+ --plank1:#a9743f;--plank2:#7c5227;--plank3:#4a2f14;--radius:12px;--glow:rgba(192,138,74,.45);
+ --pattern:radial-gradient(1200px 540px at 50% -140px,rgba(255,214,150,.26),transparent 62%),repeating-linear-gradient(90deg,transparent 0 120px,rgba(0,0,0,.16) 120px 124px)}
+#maktaba-overlay[data-theme="night"]{--bg:#020617;--bg2:#0b1226;--panel:rgba(148,184,220,.06);--panel2:rgba(148,184,220,.11);--text:#e2e8f0;--sub:#94a9c4;--accent:#2dd4bf;--accent2:#38bdf8;--accent3:#818cf8;--plank1:#1e3a5f;--plank2:#132a47;--plank3:#08182e;--radius:14px;--glow:rgba(45,212,191,.4);
+ --pattern:radial-gradient(820px 420px at 88% -110px,rgba(56,189,248,.20),transparent 60%),radial-gradient(circle at 20% 16%,rgba(255,255,255,.7) 0 1.6px,transparent 2.6px),radial-gradient(circle at 72% 10%,rgba(255,255,255,.6) 0 1.4px,transparent 2.4px),radial-gradient(circle at 48% 24%,rgba(255,255,255,.5) 0 1.2px,transparent 2.2px)}
+#maktaba-overlay[data-cards="s"]{--card-w:112px;--card-h:160px;--row-min:140px}
+#maktaba-overlay[data-cards="l"]{--card-w:184px;--card-h:260px;--row-min:216px}
+#maktaba-overlay[data-cards="xl"]{--card-w:226px;--card-h:318px;--row-min:260px}
+#maktaba-overlay[data-density="compact"]{--gap:16px 12px}
+#maktaba-overlay[data-density="spacious"]{--gap:38px 30px}
+
+#maktaba-overlay{position:fixed;inset:0;z-index:2147483001;overflow:auto;color:var(--text);
+ font-family:"Segoe UI",system-ui,Tahoma,"Noto Sans Arabic",sans-serif;
+ padding:0 clamp(14px,4vw,56px) 80px;background:var(--pattern),linear-gradient(180deg,var(--bg2),var(--bg) 340px)}
+#maktaba-overlay .mk-head{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:12px;align-items:center;
+ padding:20px 0 16px;background:linear-gradient(180deg,var(--bg2) 78%,transparent);backdrop-filter:blur(6px)}
+#maktaba-overlay h1{margin:0;font-size:34px;display:flex;align-items:center;gap:11px;color:var(--title);letter-spacing:.2px}
+#maktaba-overlay h1 svg{color:var(--accent)}
+#maktaba-overlay .mk-sub{width:100%;color:var(--sub);font-size:14.5px;line-height:1.9;margin-top:4px}
+#maktaba-overlay .mk-total{font-weight:800;color:var(--accent)}
+#maktaba-overlay .mk-credit{font-weight:700;opacity:.92}
+#maktaba-overlay .mk-search{flex:1;min-width:240px;font-size:17px;padding:13px 18px;border-radius:999px;
+ border:1.5px solid var(--panel2);background:var(--panel);color:var(--text);outline:none;font-family:inherit}
+#maktaba-overlay .mk-search::placeholder{color:var(--sub)}
+#maktaba-overlay .mk-search:focus{border-color:var(--accent);box-shadow:0 0 0 4px var(--glow)}
+#maktaba-overlay .mk-sort{font-size:15.5px;padding:12px 14px;border-radius:999px;border:1.5px solid var(--panel2);
+ background:var(--panel);color:var(--text);font-family:inherit}
+#maktaba-overlay .mk-sort option{color:#111}
+#maktaba-overlay .mk-close,#maktaba-overlay .mk-refresh,#maktaba-overlay .mk-themes-btn{font-size:15.5px;font-weight:800;
+ padding:12px 20px;border-radius:999px;cursor:pointer;border:1.5px solid var(--panel2);background:var(--panel);
+ color:var(--text);font-family:inherit;transition:transform .14s,box-shadow .14s,background .14s}
+#maktaba-overlay .mk-themes-btn{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border-color:transparent}
+#maktaba-overlay .mk-close:hover,#maktaba-overlay .mk-refresh:hover,#maktaba-overlay .mk-themes-btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px var(--glow)}
+
+#maktaba-overlay .mk-panel{width:100%;background:var(--panel);border:1.5px solid var(--panel2);
+ border-radius:calc(var(--radius) + 8px);padding:18px;box-shadow:0 24px 54px rgba(0,0,0,.45);backdrop-filter:blur(10px)}
+#maktaba-overlay .mk-theme-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:10px}
+#maktaba-overlay .mk-theme-btn{display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:var(--radius);
+ border:2px solid transparent;background:var(--panel);color:var(--text);font-size:15px;font-weight:700;cursor:pointer;
+ font-family:inherit;transition:transform .13s;text-align:start}
+#maktaba-overlay .mk-theme-btn:hover{transform:translateY(-2px)}
+#maktaba-overlay .mk-theme-btn.active{border-color:var(--accent);box-shadow:0 0 0 3px var(--glow);background:var(--panel2)}
+#maktaba-overlay .mk-swatch{width:40px;height:40px;border-radius:12px;flex:none;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.4),0 5px 12px rgba(0,0,0,.4)}
+#maktaba-overlay .mk-settings{display:flex;flex-wrap:wrap;gap:14px 24px;margin-top:18px;align-items:center;font-size:15px;font-weight:700}
+#maktaba-overlay .mk-settings select{font-size:15px;padding:8px 11px;border-radius:10px;border:1.5px solid var(--panel2);
+ background:var(--panel);color:var(--text);margin-inline-start:7px;font-family:inherit}
+#maktaba-overlay .mk-settings select option{color:#111}
+#maktaba-overlay .mk-check{display:flex;align-items:center;gap:8px;cursor:pointer}
+#maktaba-overlay .mk-check input{width:19px;height:19px;accent-color:var(--accent)}
+
+#maktaba-overlay .mk-chips{display:flex;flex-wrap:wrap;gap:9px;width:100%}
+#maktaba-overlay .mk-chip{display:flex;align-items:center;gap:7px;font-size:14.5px;font-weight:700;cursor:pointer;
+ padding:8px 15px;border-radius:999px;background:var(--panel);color:var(--text);
+ border:1.5px solid var(--mk-color,var(--accent));font-family:inherit;transition:transform .13s,background .13s}
+#maktaba-overlay .mk-chip:hover{transform:translateY(-2px);background:var(--panel2)}
+#maktaba-overlay .mk-chip svg{color:var(--mk-color,var(--accent))}
+#maktaba-overlay .mk-chip b{background:var(--mk-color,var(--accent));color:#fff;border-radius:999px;padding:1px 9px;font-size:12.5px}
+#maktaba-overlay .mk-chip.active{background:var(--mk-color,var(--accent));color:#fff}
+#maktaba-overlay .mk-chip.active svg{color:#fff}
+#maktaba-overlay .mk-chip.active b{background:rgba(255,255,255,.92);color:#1c1830}
+
+#maktaba-overlay .mk-shelf{margin-top:42px}
+#maktaba-overlay .mk-shelf h2{display:flex;align-items:center;gap:11px;font-size:23px;margin:0 0 18px;color:var(--text)}
+#maktaba-overlay .mk-shelf h2 svg{color:var(--mk-color,var(--accent))}
+#maktaba-overlay .mk-count{background:var(--mk-color,var(--accent));color:#fff;font-size:13.5px;border-radius:999px;padding:2px 12px}
+#maktaba-overlay .mk-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(var(--row-min),1fr));gap:var(--gap);align-items:end;padding:0 8px}
+#maktaba-overlay .mk-plank{height:15px;margin-top:3px;border-radius:5px;
+ background:linear-gradient(180deg,var(--plank1),var(--plank2) 55%,var(--plank3));
+ box-shadow:0 16px 26px rgba(0,0,0,.5),inset 0 2px 0 rgba(255,255,255,.35),inset 0 -3px 6px rgba(0,0,0,.35)}
+#maktaba-overlay .mk-book{background:none;border:0;padding:0;cursor:pointer;text-align:center;display:flex;
+ flex-direction:column;align-items:center;gap:10px;font-family:inherit;perspective:900px}
+#maktaba-overlay .mk-cover{position:relative;width:var(--card-w);height:var(--card-h);display:block;overflow:hidden;
+ border-radius:5px 14px 14px 5px;transform-origin:50% 100%;transition:transform .22s,box-shadow .22s;
+ background:linear-gradient(155deg,hsl(var(--mk-hue,220) 42% 34%),hsl(var(--mk-hue,220) 52% 17%) 70%);
+ box-shadow:inset 16px 0 22px -12px rgba(0,0,0,.75),inset -4px 0 8px rgba(255,255,255,.14),8px 14px 28px rgba(0,0,0,.55);
+ border-inline-start:9px solid var(--mk-color,var(--accent))}
+#maktaba-overlay[dir="ltr"] .mk-cover{border-radius:5px 14px 14px 5px}
+#maktaba-overlay[dir="rtl"] .mk-cover{box-shadow:inset -16px 0 22px -12px rgba(0,0,0,.75),inset 4px 0 8px rgba(255,255,255,.14),-8px 14px 28px rgba(0,0,0,.55)}
+#maktaba-overlay .mk-cover::after{content:"";position:absolute;inset:0;pointer-events:none;
+ background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.42)),linear-gradient(105deg,rgba(255,255,255,.14),transparent 42%)}
+#maktaba-overlay .mk-book:hover .mk-cover,#maktaba-overlay .mk-book:focus-visible .mk-cover{
+ transform:translateY(-10px) rotateX(4deg);box-shadow:inset 16px 0 22px -12px rgba(0,0,0,.75),0 22px 40px var(--glow)}
+#maktaba-overlay .mk-cover img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
+#maktaba-overlay .mk-badge{position:absolute;top:10px;inset-inline-end:10px;z-index:2;width:38px;height:38px;display:flex;
+ align-items:center;justify-content:center;border-radius:50%;background:rgba(10,8,28,.72);color:#fff;
+ border:1.5px solid var(--mk-color,var(--accent));box-shadow:0 4px 12px rgba(0,0,0,.45);backdrop-filter:blur(4px)}
+#maktaba-overlay .mk-spine-title{position:absolute;inset-inline:18px;bottom:16px;z-index:2;color:#fff;font-size:17px;
+ font-weight:800;line-height:1.65;text-shadow:0 2px 10px rgba(0,0,0,.85);unicode-bidi:plaintext;
+ display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+#maktaba-overlay .mk-cover:not(.mk-nothumb) .mk-spine-title{display:none}
+#maktaba-overlay .mk-name{font-size:15.5px;font-weight:700;line-height:1.65;color:var(--text);
+ max-width:calc(var(--row-min) + 10px);unicode-bidi:plaintext;
+ display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+#maktaba-overlay .mk-meta{font-size:12.5px;color:var(--sub)}
+#maktaba-overlay .mk-empty{text-align:center;color:var(--sub);margin:90px auto;max-width:580px;line-height:2;font-size:17px}
+#maktaba-overlay .mk-empty-icon{color:var(--accent)}
+#maktaba-overlay.mk-noanim *,#maktaba-overlay.mk-noanim{transition:none!important;animation:none!important}
+@media (prefers-reduced-motion:reduce){#maktaba-overlay *,#maktaba-btn{transition:none!important;animation:none!important}}
+@media (max-width:640px){#maktaba-overlay h1{font-size:27px}#maktaba-overlay .mk-theme-grid{grid-template-columns:repeat(auto-fill,minmax(132px,1fr))}}
+
+.mk-preview{position:fixed;z-index:2147483002;background:#17142f;color:#f1efff;border:1.5px solid rgba(255,255,255,.22);
+ border-radius:18px;padding:14px;box-shadow:0 28px 64px rgba(0,0,0,.6);pointer-events:none;
+ font-family:"Segoe UI",system-ui,Tahoma,sans-serif;text-align:center}
+.mk-preview img{width:100%;max-height:400px;object-fit:contain;border-radius:12px;background:#fff;display:block}
+.mk-preview-title{font-size:16px;font-weight:800;line-height:1.7;margin-bottom:10px;overflow-wrap:anywhere;unicode-bidi:plaintext}
+.mk-preview-hint{font-size:13px;color:#b9b3dd;margin-top:10px}
+.mk-preview-none::after{content:attr(data-nothumb);display:block;padding:46px 10px;color:#b9b3dd;font-size:15px}
+
+/* خريطة المكتبة — مخطط شبكي خفيف مستوحى من Mermaid */
+#maktaba-overlay .mk-map-btn{font-size:15.5px;font-weight:800;padding:12px 20px;border-radius:999px;cursor:pointer;
+ border:1.5px solid var(--accent);background:var(--panel);color:var(--text);font-family:inherit;transition:transform .14s,box-shadow .14s}
+#maktaba-overlay .mk-map-btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px var(--glow)}
+#maktaba-overlay .mk-map-btn.active{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff}
+#maktaba-overlay .mk-map{max-width:980px;margin:36px auto 0;background:var(--panel);border:1.5px solid var(--panel2);
+ border-radius:calc(var(--radius) + 10px);padding:22px;box-shadow:0 24px 54px rgba(0,0,0,.45)}
+#maktaba-overlay .mk-map-svg{width:100%;height:auto;display:block}
+#maktaba-overlay .mk-map-link{stroke-width:2.5;opacity:.55;stroke-dasharray:7 6}
+#maktaba-overlay .mk-map-node{cursor:pointer;outline:none}
+#maktaba-overlay .mk-map-node circle{stroke:rgba(255,255,255,.75);stroke-width:2.5;filter:drop-shadow(0 10px 18px rgba(0,0,0,.45));
+ transition:transform .16s;transform-origin:center;transform-box:fill-box}
+#maktaba-overlay .mk-map-node:hover circle,#maktaba-overlay .mk-map-node:focus circle{transform:scale(1.09)}
+#maktaba-overlay .mk-map-center{cursor:default}
+#maktaba-overlay .mk-map-center circle{fill:var(--accent)}
+#maktaba-overlay .mk-map-label{fill:#fff;font-size:16px;font-weight:800;text-anchor:middle;pointer-events:none;
+ paint-order:stroke;stroke:rgba(0,0,0,.35);stroke-width:3px}
+#maktaba-overlay .mk-map-center-title{fill:#fff;font-size:21px;font-weight:900;text-anchor:middle}
+#maktaba-overlay .mk-map-count{fill:#fff;font-size:16px;font-weight:800;text-anchor:middle;opacity:.95}
+#maktaba-overlay .mk-map-hint{text-align:center;color:var(--sub);font-size:14.5px;margin:12px 0 2px}
+
+/* ===== v3.2: مشاهد خلفية أصلية + شكل مختلف فعلياً لكل ثيم + خلفية المستخدم المحلية ===== */
+#maktaba-overlay .mk-bg{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+#maktaba-overlay .mk-bg svg{width:100%;height:100%;display:block}
+#maktaba-overlay .mk-custom-bg{position:fixed;inset:0;z-index:1;pointer-events:none;
+ background-size:cover;background-position:center;background-repeat:no-repeat;transform:scale(1.06)}
+#maktaba-overlay .mk-body{position:relative;z-index:2}
+#maktaba-overlay .mk-head{z-index:5}
+#maktaba-overlay .mk-petal{transform-box:fill-box;transform-origin:center;animation:mk-petal-fall 7s ease-in-out infinite alternate}
+@keyframes mk-petal-fall{from{translate:0 0;rotate:0deg}to{translate:-26px 44px;rotate:38deg}}
+/* خطوط مسح شاشة PC Gaming فوق المشهد */
+#maktaba-overlay[data-theme="gaming"] .mk-bg::after{content:"";position:absolute;inset:0;
+ background:repeating-linear-gradient(180deg,rgba(255,255,255,.028) 0 1px,transparent 1px 4px)}
+
+/* متغيرات الشكل الافتراضية (شبابي) — كل ثيم يبدّلها فتتغيّر البطاقة والكعب والرف والأيقونة */
+#maktaba-overlay{--r-spine:8px;--r-outer:22px;--spine-w:10px;--badge-r:14px;--badge-rot:-6deg;
+ --plank-h:12px;--plank-r:999px;--chip-r:999px;--btn-r:999px;--title-ls:.2px;--title-tt:none;
+ --cover-border:1.5px solid rgba(255,255,255,.16);--head-font:inherit}
+#maktaba-overlay[data-theme="anime"]{--r-spine:12px;--r-outer:30px;--spine-w:12px;--badge-r:50%;--badge-rot:0deg;
+ --plank-h:10px;--plank-r:999px;--chip-r:999px;--btn-r:999px;--cover-border:2px solid rgba(249,168,201,.45)}
+#maktaba-overlay[data-theme="cinema"]{--r-spine:3px;--r-outer:4px;--spine-w:14px;--badge-r:4px;--badge-rot:0deg;
+ --plank-h:18px;--plank-r:3px;--chip-r:6px;--btn-r:6px;--title-ls:2px;--title-tt:uppercase;
+ --cover-border:1.5px solid rgba(212,160,23,.55)}
+#maktaba-overlay[data-theme="gaming"]{--r-spine:0px;--r-outer:0px;--spine-w:6px;--badge-r:0px;--badge-rot:0deg;
+ --plank-h:8px;--plank-r:0px;--chip-r:0px;--btn-r:4px;--title-ls:2.5px;--title-tt:uppercase;--radius:6px;
+ --cover-border:1.5px solid rgba(45,212,191,.65);--head-font:"Consolas","Segoe UI",monospace}
+#maktaba-overlay[data-theme="girls"]{--r-spine:16px;--r-outer:34px;--spine-w:11px;--badge-r:50% 50% 50% 8px;--badge-rot:-10deg;
+ --plank-h:12px;--plank-r:999px;--chip-r:999px;--btn-r:999px;--cover-border:2px dashed rgba(247,143,184,.5)}
+#maktaba-overlay[data-theme="men"]{--r-spine:3px;--r-outer:6px;--spine-w:12px;--badge-r:6px;--badge-rot:0deg;
+ --plank-h:16px;--plank-r:4px;--chip-r:8px;--btn-r:8px;--title-ls:1.2px;--title-tt:uppercase;
+ --cover-border:1.5px solid rgba(148,184,220,.35)}
+#maktaba-overlay[data-theme="kids"]{--r-spine:18px;--r-outer:36px;--spine-w:14px;--badge-r:50%;--badge-rot:8deg;
+ --plank-h:20px;--plank-r:999px;--chip-r:999px;--btn-r:999px;--cover-border:3px solid rgba(255,255,255,.4)}
+#maktaba-overlay[data-theme="rose"]{--r-spine:10px;--r-outer:26px;--spine-w:11px;--badge-r:50% 8px 50% 8px;--badge-rot:0deg;
+ --plank-h:11px;--plank-r:999px;--chip-r:999px;--btn-r:999px;--cover-border:2px solid rgba(253,164,175,.45)}
+#maktaba-overlay[data-theme="blue"]{--r-spine:6px;--r-outer:24px;--spine-w:10px;--badge-r:50%;--badge-rot:0deg;
+ --plank-h:12px;--plank-r:999px;--chip-r:999px;--btn-r:999px;--cover-border:1.5px solid rgba(125,211,252,.45)}
+#maktaba-overlay[data-theme="classic"]{--r-spine:3px;--r-outer:6px;--spine-w:16px;--badge-r:5px;--badge-rot:0deg;
+ --plank-h:22px;--plank-r:5px;--chip-r:6px;--btn-r:8px;--title-ls:.6px;
+ --cover-border:1.5px solid rgba(231,201,138,.5);--head-font:Georgia,"Times New Roman",serif}
+#maktaba-overlay[data-theme="night"]{--r-spine:8px;--r-outer:18px;--spine-w:9px;--badge-r:50%;--badge-rot:0deg;
+ --plank-h:10px;--plank-r:999px;--chip-r:999px;--btn-r:999px;--cover-border:1.5px solid rgba(45,212,191,.35)}
+
+/* تطبيق الشكل على البطاقة والكعب والأيقونة والرف والعناوين والأزرار */
+#maktaba-overlay h1,#maktaba-overlay .mk-shelf h2{font-family:var(--head-font);letter-spacing:var(--title-ls);text-transform:var(--title-tt)}
+#maktaba-overlay .mk-cover{border-start-start-radius:var(--r-spine);border-end-start-radius:var(--r-spine);
+ border-start-end-radius:var(--r-outer);border-end-end-radius:var(--r-outer);
+ border:var(--cover-border);border-inline-start:var(--spine-w) solid var(--mk-color,var(--accent))}
+#maktaba-overlay .mk-badge{border-radius:var(--badge-r);transform:rotate(var(--badge-rot))}
+#maktaba-overlay .mk-plank{height:var(--plank-h);border-radius:var(--plank-r)}
+#maktaba-overlay .mk-chip{border-radius:var(--chip-r)}
+#maktaba-overlay .mk-search,#maktaba-overlay .mk-sort,#maktaba-overlay .mk-close,
+#maktaba-overlay .mk-refresh,#maktaba-overlay .mk-themes-btn,#maktaba-overlay .mk-map-btn{border-radius:var(--btn-r)}
+/* لسان مجلد واضح فوق بطاقة المجلد، يتلوّن ويتشكّل مع الثيم */
+#maktaba-overlay .mk-folder .mk-cover::before{content:"";position:absolute;top:0;inset-inline-start:0;z-index:2;
+ width:48%;height:27px;background:var(--mk-color,var(--accent));opacity:.96;
+ border-end-end-radius:16px;box-shadow:0 4px 10px rgba(0,0,0,.4),inset 0 2px 0 rgba(255,255,255,.4)}
+#maktaba-overlay[data-theme="gaming"] .mk-folder .mk-cover::before{border-end-end-radius:0;
+ clip-path:polygon(0 0,100% 0,78% 100%,0 100%)}
+#maktaba-overlay[data-theme="kids"] .mk-folder .mk-cover::before{border-end-end-radius:999px;height:31px}
+#maktaba-overlay[data-theme="cinema"] .mk-folder .mk-cover::before{border-end-end-radius:3px;
+ background:linear-gradient(180deg,#d4a017,#8a6d1f)}
+#maktaba-overlay[data-theme="classic"] .mk-folder .mk-cover::before{border-end-end-radius:5px;
+ background:linear-gradient(180deg,#8a5a30,#5c3a1a)}
+#maktaba-overlay[data-theme="anime"] .mk-folder .mk-cover::before{
+ background:linear-gradient(120deg,#f9a8c9,var(--mk-color,var(--accent)))}
+
+/* أنمي: كعب وردي، رف ببتلات، توهج ناعم */
+#maktaba-overlay[data-theme="anime"] h1{text-shadow:0 0 22px rgba(249,168,201,.75),0 2px 0 rgba(0,0,0,.35)}
+#maktaba-overlay[data-theme="anime"] .mk-cover{box-shadow:inset 16px 0 22px -12px rgba(60,10,50,.7),0 14px 30px rgba(249,168,201,.28)}
+#maktaba-overlay[data-theme="anime"] .mk-plank{background:
+ radial-gradient(circle at 6% 50%,#ffd6e8 0 4px,transparent 5px),radial-gradient(circle at 22% 50%,#ffb7d5 0 3px,transparent 4px),
+ radial-gradient(circle at 47% 50%,#ffd6e8 0 4px,transparent 5px),radial-gradient(circle at 71% 50%,#ffb7d5 0 3px,transparent 4px),
+ radial-gradient(circle at 92% 50%,#ffd6e8 0 4px,transparent 5px),
+ linear-gradient(90deg,#553d8f,#f472b6 55%,#7c5cbf)}
+#maktaba-overlay[data-theme="anime"] .mk-badge{box-shadow:0 0 0 3px rgba(249,168,201,.45),0 6px 16px rgba(0,0,0,.45)}
+/* PC Gaming: زوايا مقصوصة حادة، أيقونة سداسية، توهج نيون، أزرار زاوية */
+#maktaba-overlay[data-theme="gaming"] h1{text-shadow:0 0 14px rgba(45,212,191,.9),0 0 34px rgba(232,121,249,.55)}
+#maktaba-overlay[data-theme="gaming"] .mk-cover{clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,18px 100%,0 calc(100% - 18px))}
+#maktaba-overlay[data-theme="gaming"] .mk-book:hover .mk-cover,#maktaba-overlay[data-theme="gaming"] .mk-book:focus-visible .mk-cover{
+ transform:translateY(-10px);filter:drop-shadow(0 0 14px rgba(45,212,191,.75)) drop-shadow(0 10px 22px rgba(232,121,249,.4))}
+#maktaba-overlay[data-theme="gaming"] .mk-badge{clip-path:polygon(50% 0,93% 25%,93% 75%,50% 100%,7% 75%,7% 25%);
+ background:rgba(4,20,24,.88)}
+#maktaba-overlay[data-theme="gaming"] .mk-plank{background:linear-gradient(90deg,#042f2e,#2dd4bf 30%,#e879f9 70%,#042f2e);
+ box-shadow:0 0 18px rgba(45,212,191,.65),0 14px 26px rgba(0,0,0,.55)}
+#maktaba-overlay[data-theme="gaming"] .mk-chip,#maktaba-overlay[data-theme="gaming"] .mk-themes-btn,
+#maktaba-overlay[data-theme="gaming"] .mk-map-btn,#maktaba-overlay[data-theme="gaming"] .mk-close,
+#maktaba-overlay[data-theme="gaming"] .mk-refresh{clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
+#maktaba-overlay[data-theme="gaming"] .mk-panel{clip-path:polygon(0 0,calc(100% - 22px) 0,100% 22px,100% 100%,22px 100%,0 calc(100% - 22px))}
+#maktaba-overlay[data-theme="gaming"] .mk-shelf h2{border-inline-start:5px solid var(--mk-color,var(--accent));padding-inline-start:12px}
+/* سينمائي: رف شريط فيلم بثقوب، إطار ذهبي */
+#maktaba-overlay[data-theme="cinema"] .mk-plank{background:
+ radial-gradient(circle at 3% 50%,#f5efe0 0 3.5px,transparent 4.5px),radial-gradient(circle at 13% 50%,#f5efe0 0 3.5px,transparent 4.5px),
+ radial-gradient(circle at 27% 50%,#f5efe0 0 3.5px,transparent 4.5px),radial-gradient(circle at 42% 50%,#f5efe0 0 3.5px,transparent 4.5px),
+ radial-gradient(circle at 58% 50%,#f5efe0 0 3.5px,transparent 4.5px),radial-gradient(circle at 73% 50%,#f5efe0 0 3.5px,transparent 4.5px),
+ radial-gradient(circle at 87% 50%,#f5efe0 0 3.5px,transparent 4.5px),radial-gradient(circle at 97% 50%,#f5efe0 0 3.5px,transparent 4.5px),
+ linear-gradient(180deg,#292524,#0c0a09);box-shadow:0 0 0 1.5px rgba(212,160,23,.5),0 16px 26px rgba(0,0,0,.6)}
+#maktaba-overlay[data-theme="cinema"] .mk-cover{box-shadow:inset 16px 0 22px -12px rgba(0,0,0,.8),0 0 0 1px rgba(0,0,0,.6),8px 14px 28px rgba(0,0,0,.65)}
+/* أطفال: بطاقات مائلة بالتناوب، رف قوس قزح، فقاعات */
+#maktaba-overlay[data-theme="kids"] .mk-row .mk-book:nth-child(odd) .mk-cover{transform:rotate(-1.6deg)}
+#maktaba-overlay[data-theme="kids"] .mk-row .mk-book:nth-child(even) .mk-cover{transform:rotate(1.6deg)}
+#maktaba-overlay[data-theme="kids"] .mk-book:hover .mk-cover{transform:translateY(-12px) rotate(0deg) scale(1.03)}
+#maktaba-overlay[data-theme="kids"] .mk-plank{background:linear-gradient(90deg,#f472b6,#fbbf24 35%,#34d399 65%,#38bdf8)}
+#maktaba-overlay[data-theme="kids"] .mk-chip{border-width:2.5px}
+/* كلاسيكي: كعب جلدي بإطار ذهبي مزدوج، رف خشب بعروق، خط serif */
+#maktaba-overlay[data-theme="classic"] .mk-cover{box-shadow:inset 20px 0 26px -14px rgba(30,16,4,.85),
+ inset 0 0 0 6px rgba(74,47,20,.35),inset 0 0 0 8px rgba(231,201,138,.4),10px 16px 30px rgba(0,0,0,.6)}
+#maktaba-overlay[data-theme="classic"] .mk-plank{background:
+ repeating-linear-gradient(93deg,rgba(0,0,0,.22) 0 3px,transparent 3px 46px),
+ linear-gradient(180deg,#b07c44,#7c5227 55%,#4a2f14)}
+#maktaba-overlay[data-theme="classic"] .mk-badge{border:2px double #e7c98a;background:rgba(46,31,19,.88)}
+#maktaba-overlay[data-theme="classic"] .mk-name{font-family:Georgia,"Times New Roman",serif}
+/* رجالي: رف فولاذي، زوايا حادة؛ ليلي: حافة رف متوهجة؛ وردي/زهري/أزرق/شبابي: رفوف متدرجة مميزة */
+#maktaba-overlay[data-theme="men"] .mk-plank{background:linear-gradient(180deg,#64748b,#334155 45%,#0f172a);
+ box-shadow:0 3px 0 #d97706,0 16px 26px rgba(0,0,0,.55)}
+#maktaba-overlay[data-theme="night"] .mk-plank{box-shadow:0 -2px 14px rgba(45,212,191,.55),0 16px 26px rgba(0,0,0,.6)}
+#maktaba-overlay[data-theme="night"] .mk-badge{box-shadow:0 0 16px rgba(125,211,252,.65)}
+#maktaba-overlay[data-theme="girls"] .mk-plank{background:linear-gradient(90deg,#c084fc,#f78fb8 55%,#fda4af)}
+#maktaba-overlay[data-theme="rose"] .mk-plank{background:linear-gradient(90deg,#6d1730,#fb7185 55%,#e11d48)}
+#maktaba-overlay[data-theme="blue"] .mk-plank{background:linear-gradient(90deg,#075985,#38bdf8 55%,#2dd4bf)}
+#maktaba-overlay{--plank-grad:linear-gradient(90deg,#4c2fb3,#8b7cf6 45%,#38bdf8)}
+#maktaba-overlay[data-theme="youth"] .mk-plank{background:var(--plank-grad)}
+
+/* صندوق «خلفيتي الخاصة» داخل لوحة الثيمات */
+#maktaba-overlay .mk-bg-box{margin-top:20px;padding:16px;border:1.5px dashed var(--accent);
+ border-radius:calc(var(--radius) + 4px);background:var(--panel)}
+#maktaba-overlay .mk-bg-box h3{margin:0 0 6px;font-size:17px;color:var(--text)}
+#maktaba-overlay .mk-bg-note{margin:0 0 12px;color:var(--sub);font-size:13.5px;line-height:1.85}
+#maktaba-overlay .mk-bg-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+#maktaba-overlay .mk-bg-upload,#maktaba-overlay .mk-bg-remove{font-size:15px;font-weight:800;padding:10px 18px;
+ border-radius:var(--btn-r);cursor:pointer;font-family:inherit;border:1.5px solid var(--panel2)}
+#maktaba-overlay .mk-bg-upload{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border-color:transparent}
+#maktaba-overlay .mk-bg-remove{background:var(--panel);color:var(--text)}
+#maktaba-overlay .mk-bg-remove:disabled{opacity:.45;cursor:not-allowed}
+#maktaba-overlay .mk-bg-file{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+#maktaba-overlay .mk-bg-sliders{display:flex;flex-wrap:wrap;gap:14px 30px;margin-top:14px;font-size:14.5px;font-weight:700}
+#maktaba-overlay .mk-bg-sliders label{display:flex;align-items:center;gap:10px}
+#maktaba-overlay .mk-bg-sliders input[type="range"]{width:170px;accent-color:var(--accent)}
+#maktaba-overlay .mk-bg-val{min-width:44px;color:var(--accent);font-variant-numeric:tabular-nums}
+#maktaba-overlay .mk-bg-status{margin:10px 0 0;font-size:13.5px;color:var(--sub);line-height:1.8}
+
+#maktaba-overlay .mk-bg-upload:focus-within{outline:3px solid var(--accent);outline-offset:2px}
+#maktaba-overlay .mk-theme-btn:focus-visible,#maktaba-overlay .mk-chip:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+/* ===== v3.3: تشغيل تلقائي + زر إطلاق «مكتبتي» أوضح ===== */
+#maktaba-btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#maktaba-btn svg{flex:none}
+#maktaba-overlay .mk-autoopen-hint{width:100%;margin:2px 0 0;color:var(--sub);
+ font-size:13.5px;font-weight:600;line-height:1.85}
+
+/* ===== v3.3: أيقونات أنواع الملفات × الثيمات (شارة نوع ملوّنة، شكلها من الثيم) ===== */
+#maktaba-overlay{--type-ring:rgba(255,255,255,.55);--type-glow:var(--glow);--type-font:inherit;--type-cut:rgba(10,8,28,.88)}
+#maktaba-overlay[data-theme="anime"]{--type-ring:#f9a8c9;--type-glow:rgba(249,168,201,.65)}
+#maktaba-overlay[data-theme="cinema"]{--type-ring:#d4a017;--type-glow:rgba(212,160,23,.55);--type-font:Georgia,serif}
+#maktaba-overlay[data-theme="gaming"]{--type-ring:#2dd4bf;--type-glow:rgba(45,212,191,.8);--type-font:"Consolas",monospace;--type-cut:#04141a}
+#maktaba-overlay[data-theme="girls"]{--type-ring:#fbcfe8;--type-glow:rgba(247,143,184,.6)}
+#maktaba-overlay[data-theme="men"]{--type-ring:#d97706;--type-glow:rgba(217,119,6,.5)}
+#maktaba-overlay[data-theme="kids"]{--type-ring:#ffffff;--type-glow:rgba(251,191,36,.7)}
+#maktaba-overlay[data-theme="rose"]{--type-ring:#fda4af;--type-glow:rgba(251,113,133,.6)}
+#maktaba-overlay[data-theme="blue"]{--type-ring:#7dd3fc;--type-glow:rgba(56,189,248,.6)}
+#maktaba-overlay[data-theme="classic"]{--type-ring:#e7c98a;--type-glow:rgba(192,138,74,.55);--type-font:Georgia,serif}
+#maktaba-overlay[data-theme="night"]{--type-ring:#2dd4bf;--type-glow:rgba(45,212,191,.65)}
+#maktaba-overlay .mk-type-badge{width:50px;height:52px;flex-direction:column;gap:1px;padding:5px 2px 3px;
+ background:linear-gradient(150deg,var(--mk-type-color,var(--accent)),rgba(10,8,28,.88) 88%);
+ border:2px solid var(--type-ring);color:#fff;
+ box-shadow:0 6px 18px rgba(0,0,0,.5),0 0 14px var(--type-glow)}
+#maktaba-overlay .mk-type-badge .mk-glyph-cut{fill:var(--type-cut)}
+#maktaba-overlay .mk-badge-ext{font-family:var(--type-font);font-size:9.5px;font-weight:900;
+ letter-spacing:.8px;line-height:1;text-shadow:0 1px 4px rgba(0,0,0,.7)}
+#maktaba-overlay[data-theme="kids"] .mk-type-badge{border-width:3px}
+#maktaba-overlay[data-theme="classic"] .mk-type-badge{border-style:double;border-width:3px}
+#maktaba-overlay[data-theme="gaming"] .mk-type-badge{filter:drop-shadow(0 0 8px rgba(45,212,191,.75))}
+
+/* سؤال التشغيل التلقائي — مرة واحدة بعد التثبيت */
+#maktaba-auto-ask{position:fixed;bottom:96px;inset-inline-start:24px;z-index:2147483002;max-width:min(420px,calc(100vw - 48px));
+ background:linear-gradient(160deg,#1d1845,#12102b);color:#f1efff;border:1.5px solid rgba(139,124,246,.55);
+ border-radius:20px;padding:20px 22px;box-shadow:0 24px 60px rgba(10,6,40,.6);
+ font-family:"Segoe UI",system-ui,Tahoma,"Noto Sans Arabic",sans-serif}
+#maktaba-auto-ask h2{margin:0 0 8px;font-size:20px}
+#maktaba-auto-ask p{margin:0 0 16px;font-size:15px;line-height:1.8;color:#c9c3ea}
+#maktaba-auto-ask .mk-auto-ask-actions{display:flex;flex-wrap:wrap;gap:10px}
+#maktaba-auto-ask button{font-family:inherit;font-size:15px;font-weight:800;padding:11px 18px;border-radius:999px;cursor:pointer;border:1.5px solid rgba(255,255,255,.25)}
+#maktaba-auto-ask .mk-auto-ask-yes{background:linear-gradient(135deg,#8b7cf6,#38bdf8);color:#fff;border-color:transparent}
+#maktaba-auto-ask .mk-auto-ask-no{background:rgba(255,255,255,.07);color:#f1efff}
+#maktaba-auto-ask button:hover{transform:translateY(-2px)}
+#maktaba-auto-ask button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){#maktaba-auto-ask button{transition:none!important}}
+.mk-map-folders{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:8px 16px}
+.mk-map-folder{border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:inherit;border-radius:999px;padding:7px 14px;cursor:pointer;font:inherit}
+.mk-map-folder:hover{background:rgba(255,255,255,.18)}
+.mk-map-folders-title{text-align:center;margin:14px 0 4px}
+
+/* ===== v3.5: خلفية متمركزة لا يخفيها الشريط، مصغرات أوضح، زر الرئيسية ===== */
+#maktaba-overlay .mk-custom-bg{background-position:center 42%;transform:none}
+#maktaba-overlay .mk-head{background:linear-gradient(180deg,rgba(8,6,24,.42),rgba(8,6,24,.10) 72%,transparent)}
+#maktaba-overlay .mk-cover img{filter:contrast(1.06) saturate(1.05)}
+#maktaba-overlay .mk-home-btn{font-size:15.5px;font-weight:800;padding:12px 20px;border-radius:var(--btn-r,999px);cursor:pointer;
+ border:1.5px solid var(--accent);background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;font-family:inherit;
+ transition:transform .14s,box-shadow .14s}
+#maktaba-overlay .mk-home-btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px var(--glow)}
+#maktaba-overlay .mk-sections{display:flex;flex-wrap:wrap;gap:8px;width:100%}
+#maktaba-overlay .mk-section{font-size:14.5px;font-weight:800;padding:9px 16px;border-radius:var(--btn-r,999px);cursor:pointer;
+ border:1.5px solid var(--panel2);background:var(--panel);color:var(--text);font-family:inherit}
+#maktaba-overlay .mk-section:hover{background:var(--panel2);transform:translateY(-1px)}
+#maktaba-overlay .mk-progress{width:100%;font-size:14px;font-weight:800;color:var(--accent)}
+/* v3.5.1: خلفية خاصة لا تخنق المحتوى — حجاب تدرجي وتباين نص أعلى */
+#maktaba-overlay .mk-custom-bg{opacity:.55}
+#maktaba-overlay .mk-body,#maktaba-overlay .mk-head{position:relative}
+#maktaba-overlay .mk-head{background:linear-gradient(180deg,rgba(8,6,24,.78),rgba(8,6,24,.45) 75%,transparent)}
+#maktaba-overlay .mk-sub,#maktaba-overlay .mk-name{text-shadow:0 1px 8px rgba(0,0,0,.8)}
+#maktaba-overlay .mk-map{overflow:hidden}
+#maktaba-overlay .mk-map-label{font-size:14px}
+
+/* v4: خلفية لا تخنق: حجاب كامل + تمركز + ترويسة زجاجية صلبة */
+#maktaba-overlay .mk-custom-bg{background-position:center center;background-size:cover;opacity:.45}
+#maktaba-overlay .mk-custom-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,4,20,.82),rgba(6,4,20,.45) 38%,rgba(6,4,20,.72))}
+#maktaba-overlay .mk-head{background:rgba(8,6,24,.82);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.14)}
+#maktaba-overlay .mk-version{font-size:13px;font-weight:900;vertical-align:super;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border-radius:999px;padding:3px 10px;letter-spacing:.4px}
+#maktaba-overlay .mk-version-sub{font-weight:900;opacity:.95}
+#maktaba-overlay .mk-storage{font-weight:800;opacity:.95}
+
+#maktaba-overlay .mk-panel{max-height:min(72vh,760px);overflow:auto;overscroll-behavior:contain}
+#maktaba-overlay .mk-panel-head{position:sticky;top:-18px;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:12px;margin:-18px -18px 14px;padding:14px 18px;background:var(--panel);border-bottom:1.5px solid var(--panel2)}
+#maktaba-overlay .mk-panel-close{font-size:15px;font-weight:800;padding:10px 18px;border-radius:999px;cursor:pointer;border:1.5px solid var(--panel2);background:var(--panel2);color:var(--text);font-family:inherit}
+#maktaba-overlay .mk-panel-close:hover{transform:translateY(-1px)}
+
+#maktaba-overlay .mk-panel{box-shadow:0 10px 28px rgba(0,0,0,.32)}
+#maktaba-overlay .mk-back-btn{font-size:15.5px;font-weight:800;padding:12px 18px;border-radius:999px;cursor:pointer;border:1.5px solid var(--panel2);background:var(--panel);color:var(--text);font-family:inherit}
+#maktaba-overlay .mk-back-btn:hover{transform:translateY(-2px)}
+.mk-preview{pointer-events:none;box-shadow:0 14px 34px rgba(0,0,0,.4)}
+
+#maktaba-overlay .mk-actionbar,#maktaba-overlay .mk-confirm{width:100%;display:flex;flex-wrap:wrap;gap:9px;align-items:center;padding:10px 14px;border:1.5px solid var(--panel2);border-radius:16px;background:var(--panel)}
+#maktaba-overlay .mk-actionbar[hidden],#maktaba-overlay .mk-confirm[hidden]{display:none}
+#maktaba-overlay .mk-actionbar button,#maktaba-overlay .mk-confirm button{font-size:14.5px;font-weight:800;padding:9px 16px;border-radius:999px;cursor:pointer;border:1.5px solid var(--panel2);background:var(--panel2);color:var(--text);font-family:inherit}
+#maktaba-overlay .mk-actionbar button:disabled{opacity:.45;cursor:not-allowed}
+#maktaba-overlay .mk-act-trash{border-color:#e5484d!important;color:#ff8a8e!important}
+#maktaba-overlay .mk-confirm-yes{background:#e5484d!important;color:#fff!important;border-color:transparent!important}
+#maktaba-overlay .mk-book{position:relative}
+#maktaba-overlay .mk-check-box{position:absolute;top:8px;inset-inline-start:8px;z-index:3;width:26px;height:26px;border-radius:8px;border:2px solid #fff;background:rgba(10,6,40,.55);color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center}
+#maktaba-overlay .mk-book.mk-selected{outline:3px solid var(--accent);outline-offset:2px}
+#maktaba-overlay .mk-book.mk-selected .mk-check-box{background:var(--accent)}
+
+/* قياسات ثابتة مهما طالت النصوص الألمانية: لا انكسار ولا قفز في التخطيط */
+#maktaba-overlay .mk-head>button,#maktaba-overlay .mk-section,#maktaba-overlay .mk-chip,
+#maktaba-overlay .mk-actionbar button,#maktaba-overlay .mk-confirm button{white-space:nowrap;flex:none;min-height:44px}
+#maktaba-overlay .mk-search{min-width:180px}
+#maktaba-overlay .mk-sort{flex:none;max-width:210px}
+#maktaba-overlay .mk-settings select{width:150px;max-width:150px}
+#maktaba-overlay .mk-theme-grid{grid-template-columns:repeat(auto-fill,minmax(170px,170px))}
+#maktaba-overlay .mk-theme-btn{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#maktaba-overlay .mk-name{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.6em}
+#maktaba-overlay .mk-meta{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#maktaba-overlay h1{white-space:nowrap}
+/* تخطيط ثابت مرن: العناوين الطويلة (Meine Bibliothek / My Library) لا تسحب الأقسام */
+#maktaba-overlay .mk-head{display:flex;flex-wrap:wrap;align-items:center;max-width:100%;box-sizing:border-box}
+#maktaba-overlay h1{flex:0 1 auto;min-width:0;max-width:min(340px,52vw);overflow:hidden;text-overflow:ellipsis}
+#maktaba-overlay .mk-search{flex:1 1 170px;min-width:140px;max-width:520px}
+#maktaba-overlay .mk-sections,#maktaba-overlay .mk-chips{display:flex;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;max-width:100%;scrollbar-width:thin;padding-bottom:4px}
+#maktaba-overlay .mk-section,#maktaba-overlay .mk-chip{flex:none}
+#maktaba-overlay .mk-sub{overflow-wrap:anywhere}
+#maktaba-overlay .mk-panel{max-width:100%;box-sizing:border-box}
+#maktaba-overlay .mk-settings label{flex:1 1 220px;min-width:0}
+#maktaba-overlay .mk-settings select{max-width:100%}

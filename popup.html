@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<style>
+  body{font-family:system-ui,'Segoe UI',Tahoma,sans-serif;width:280px;margin:0;padding:16px;background:#f7f2e7;color:#1d2733}
+  h1{font-size:17px;margin:0 0 4px;color:#012143}
+  p{font-size:12.5px;color:#5a6672;margin:0 0 14px;line-height:1.6}
+  label{display:flex;align-items:center;gap:8px;font-size:14px;background:#fff;border:1px solid #e3d9c6;border-radius:10px;padding:10px 12px;cursor:pointer}
+  button{width:100%;margin-top:10px;padding:10px;border:0;border-radius:10px;background:#012143;color:#fff;font-size:14px;cursor:pointer}
+  button.secondary{background:#00c7c6;color:#012143;font-weight:600}
+  small{display:block;margin-top:12px;color:#8a94a0;font-size:11px;line-height:1.6}
+</style>
+</head>
+<body>
+  <h1>📚 مكتبة PDF <span id="version" style="font-size:12px;background:#012143;color:#fff;border-radius:999px;padding:2px 9px;vertical-align:super"></span></h1>
+  <p id="desc">تفتح ملفات PDF ككتاب: غلاف وفهرس وصفحتين متقابلتين وبحث ووضع ليلي/ورقي.</p>
+  <label><input type="checkbox" id="intercept"> <span id="interceptLabel">فتح روابط PDF ككتاب تلقائياً</span></label>
+  <label style="margin-top:8px"><input type="checkbox" id="driveSkin"> <span id="skinLabel">عرض Google Drive كرفوف مكتبة ملوّنة</span></label>
+  <button id="openCurrent" class="secondary">افتح الصفحة الحالية ككتاب</button>
+  <button id="openViewer">افتح المكتبة (اختيار ملف من الجهاز)</button>
+  <small id="credit" style="text-align:center;font-weight:600;color:#012143">من إعداد عبدالرحمن عياش، صُنعت بالتعاون مع Muse<br><span style="font-weight:400;color:#8a94a0">Abdul Rahman Ayash</span></small>
+  <small id="privacy">بدون جمع بيانات وبدون خوادم خارجية. كل شيء يعمل محلياً في متصفحك.</small>
+  <script src="i18n.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

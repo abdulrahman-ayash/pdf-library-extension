@@ -1,0 +1,63 @@
+{
+  "action": {
+    "default_icon": {
+      "128": "icons/icon128.png",
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png"
+    },
+    "default_popup": "popup.html",
+    "default_title": "مكتبة PDF"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "default_locale": "en",
+  "description": "PDF Library — a visual bookshelf over Google Drive that opens automatically with your saved theme/language (can be turned off): 11 themes with original generated scenes, your own local-only background, content thumbnails, search, and a PDF book reader. Arabic / English / Deutsch. No data collection, no tracking, no remote code. Optional PDF-link interception asks for site access only if you enable it. By Abdul Rahman Ayash, made with Muse. Not affiliated with Google.",
+  "host_permissions": [
+    "https://drive.google.com/*"
+  ],
+  "icons": {
+    "128": "icons/icon128.png",
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png"
+  },
+  "manifest_version": 3,
+  "name": "PDF Library — مكتبة PDF",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "declarativeNetRequestWithHostAccess"
+  ],
+  "version": "4.1.1",
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "viewer.html"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
+    }
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://drive.google.com/*"
+      ],
+      "js": [
+        "i18n.js",
+        "drive.js"
+      ],
+      "css": [
+        "drive.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "author": "Abdul Rahman Ayash",
+  "optional_host_permissions": [
+    "<all_urls>"
+  ]
+}
