@@ -13,7 +13,7 @@
     "service_worker": "background.js"
   },
   "default_locale": "en",
-  "description": "PDF Library — a visual bookshelf over Google Drive that opens automatically with your saved theme/language (can be turned off): 11 themes with original generated scenes, your own local-only background, content thumbnails, search, and a PDF book reader. Arabic / English / Deutsch. No data collection, no tracking, no remote code. Optional PDF-link interception asks for site access only if you enable it. By Abdul Rahman Ayash, made with Muse. Not affiliated with Google.",
+  "description": "Turn Google Drive into a bookshelf: 11 themes, book covers, PDF reader. Arabic / English / Deutsch. No tracking.",
   "host_permissions": [
     "https://drive.google.com/*"
   ],

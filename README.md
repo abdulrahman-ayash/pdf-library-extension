@@ -85,7 +85,7 @@ You find things with your eyes, not by opening ten PDFs.
 - **🔒 Private by design (GDPR-friendly)** — no accounts, no servers, no
   analytics, no tracking, no cookies, no remote code, no data collection.
   Least-privilege permissions: by default the extension can only access
-  `drive.google.com`. Everything runs locally in your browser, view-only.
+  `drive.google.com`. Everything runs locally in your browser; file actions run only on your selection and confirmation, through Drive’s own interface.
   Full details in [PRIVACY.md](PRIVACY.md).
 
 ## Install in one minute (free, developer mode)

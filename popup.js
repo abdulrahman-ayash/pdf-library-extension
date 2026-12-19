@@ -68,5 +68,5 @@ function applyPopupLang(lang) {
 }
 applyPopupLang(detectPopupLang());
 chrome.storage.local.get('maktabaPrefs').then(({ maktabaPrefs }) => {
-  if (maktabaPrefs?.lang && POPUP_STR[maktabaPrefs.lang]) applyPopupLang(maktabaPrefs.lang);
+  if (maktabaPrefs?.lang && ['ar','en','de'].includes(maktabaPrefs.lang)) applyPopupLang(maktabaPrefs.lang);
 });

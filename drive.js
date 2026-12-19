@@ -353,7 +353,7 @@
   function cleanName(raw) {
     let n = String(raw || '').replace(/\u200f|\u200e/g, ' ');
     for (const re of UI_NOISE) n = n.replace(re, ' ');
-    n = n.split(/[,،\n]/)[0].replace(/\s+/g, ' ').replace(/\s+\.\s+/g, '.').trim();
+    n = n.split(/\n/)[0].replace(/[,،]\s*(folder|file|ordner|datei|مجلد|ملف)\b.*$/i,'').replace(/\s+/g, ' ').replace(/\s+\.\s+/g, '.').trim();
     n = n.replace(/^(name|owner|الاسم|المالك)$/i, '');
     return n;
   }
@@ -400,7 +400,7 @@
     }
     return '';
   }
-  const harvestedByPath = new Map();
+  const harvestedByPath = new Map(); const harvestedAt = new Map(); const HARVEST_TTL = 90000;
   let pendingNavPath = null, navGuardUntil = 0; const navHistory = []; // أثناء تغيير القسم لا نجرف محتوى القسم السابق
   // ===== طبقة البيانات (v4): مصدر حقيقي واحد =====
   // العنصر الحقيقي = صف/خلية داخل منطقة المحتوى الرئيسية تحمل data-id لملف/مجلد.
@@ -415,6 +415,7 @@
   function collectItems() {
     if (pendingNavPath && (location.pathname !== pendingNavPath || Date.now() < navGuardUntil)) return [];
     const byKey = new Map();
+    if (Date.now() - (harvestedAt.get(location.pathname) || 0) > HARVEST_TTL) harvestedByPath.delete(location.pathname);
     for (const it of (harvestedByPath.get(location.pathname) || []))
       byKey.set(it.id + '|' + (it.isFolder ? 'folder' : 'file'), it);
     const add = item => {
@@ -424,7 +425,7 @@
       if (/window\.|_global_data|WIZ_|^[{=<>]|function\(|=>/.test(item.name)) return;
       if (/^(name|owner|last modified|file size|الاسم|المالك|آخر تعديل|الحجم|فرز|sort|حساب Google|Google Account)$/i.test(item.name)) return;
       const key = item.id + '|' + (item.isFolder ? 'folder' : 'file');
-      if (!byKey.has(key)) byKey.set(key, item);
+      if (!byKey.has(key)) byKey.set(key, item); else if (item.el) byKey.get(key).el = item.el; // العنصر المحصود بلا el: اربطه بعنصر DOM الحالي
     };
     document.querySelectorAll('[data-id]').forEach(node => {
       if (!inMainContent(node)) return;
@@ -439,7 +440,7 @@
         thumb: '', cat: classify(name, !!isFolder) });
     });
     const out = [...byKey.values()];
-    harvestedByPath.set(location.pathname, out.map(({el, ...rest}) => rest));
+    harvestedByPath.set(location.pathname, out.map(({el, ...rest}) => rest)); harvestedAt.set(location.pathname, Date.now());
     return out;
   }
   function readStorageText(){
@@ -608,7 +609,10 @@
       const btn = [...document.querySelectorAll('button,[role="button"],[role="menuitem"]')]
         .filter(el => !(overlay && overlay.contains(el)))
         .find(el => patterns[action].test((el.getAttribute('aria-label')||el.textContent||'').trim()));
-      if (btn) { clearInterval(iv); btn.click(); selectedIds.clear(); state.selectMode=false; }
+      const selCount = document.querySelectorAll('[data-id][aria-selected="true"]').length;
+      if (btn && selCount >= items.length) { clearInterval(iv); btn.click(); selectedIds.clear(); state.selectMode=false; harvestedByPath.clear(); }
+      else if (btn && tries > 8) { clearInterval(iv); open(); const prog=overlay?.querySelector('.mk-progress');
+        if (prog) { prog.hidden=false; prog.textContent=L().actionMissing; setTimeout(()=>{prog.hidden=true;},6000); } }
       else if (++tries > 20) { clearInterval(iv); open(); const prog=overlay?.querySelector('.mk-progress');
         if (prog) { prog.hidden=false; prog.textContent=L().actionMissing; setTimeout(()=>{prog.hidden=true;},6000); } }
     }, 200);
@@ -843,7 +847,6 @@
     if (!all.length) {
       body.innerHTML = Date.now() < navigatingUntil ? '<div class="mk-empty"><h2>'+L().loading+'</h2></div>' : '<div class="mk-empty"><div class="mk-empty-icon">' + svg(ICONS.folder, 64) + '</div><h2>'+L().emptyT+'</h2><p>'+L().emptyB+'</p></div>'; return;
     }
-    if (!items.length && (state.filter || state.cat !== 'all')) { state.filter=''; state.cat='all'; const si=overlay.querySelector('.mk-search'); if(si) si.value=''; lastRenderKey=''; return render(true); }
     if (!items.length) {
       body.innerHTML = '<div class="mk-empty"><h2>'+L().noResT+'</h2><p>'+L().noResB+'</p></div>';
       return;

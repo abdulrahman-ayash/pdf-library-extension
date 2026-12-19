@@ -1,6 +1,6 @@
 # Privacy Policy — PDF Library (مكتبة PDF)
 
-*Last updated: 19 December 2026 · Version 3.3.0 · By Abdul Rahman Ayash, made with Muse*
+*Last updated: 19 December 2026 · Version 4.1.1 · By Abdul Rahman Ayash, made with Muse*
 
 **Short version: this extension collects no data. Nothing is sent to the
 developer or to any server. Everything runs locally in your browser.**
@@ -38,7 +38,7 @@ On `drive.google.com` pages it reads the file/folder names and links that
 Google Drive has already rendered in your page, locally, to draw them as
 books on shelves. File names can be personal data — they are processed only
 in your browser tab, are never transmitted anywhere, and are not stored
-(only your preferences above are stored). The extension is view-only: it
+(only your preferences above are stored). The extension changes the view by default; file actions (move, share, star, trash) run only when you select items and confirm, through Google Drive’s own interface. It
 never deletes, moves, renames or shares your files, and it uses no Drive API.
 
 ### Network requests
@@ -115,7 +115,7 @@ Questions: open an issue in the project repository.
 في صفحات `drive.google.com` تقرأ أسماء وروابط الملفات والمجلدات التي
 عرضها Drive أصلاً في صفحتك، محلياً، لترسمها ككتب على رفوف. أسماء الملفات
 قد تكون بيانات شخصية — تُعالج فقط داخل تبويب متصفحك، ولا تُرسل لأي مكان،
-ولا تُحفظ. الإضافة للعرض فقط: لا تحذف ولا تنقل ولا تعيد تسمية ولا تشارك
+ولا تُحفظ. الإضافة تغيّر العرض افتراضياً؛ وإجراءات الملفات (نقل، مشاركة، نجمة، مهملات) لا تعمل إلا بتحديدك وتأكيدك، عبر واجهة Google Drive نفسها، ولا تحذف نهائياً ولا تعيد تسمية ولا تشارك من تلقاء نفسها
 ملفاتك، ولا تستخدم أي Drive API.
 
 ### طلبات الشبكة

@@ -171,6 +171,19 @@ async function buildOutline() {
   els.outline.replaceChildren(ul);
 }
 
+const thumbObserver = new IntersectionObserver(entries => {
+  for (const e of entries) {
+    if (!e.isIntersecting) continue;
+    thumbObserver.unobserve(e.target);
+    const i = +e.target.dataset.page, c = e.target.querySelector('canvas');
+    if (!pdf || !c || c.width > 0) continue;
+    pdf.getPage(i).then(async p => {
+      const vp = p.getViewport({ scale: 0.22 });
+      c.width = vp.width; c.height = vp.height;
+      await p.render({ canvasContext: c.getContext('2d'), viewport: vp }).promise;
+    }).catch(() => {});
+  }
+}, { rootMargin: '400px' });
 async function buildThumbs() {
   els.thumbs.replaceChildren();
   const total = Math.min(pdf.numPages, 300); // حد عملي للصور المصغرة
@@ -182,11 +195,8 @@ async function buildThumbs() {
     div.append(c, s);
     div.addEventListener('click', () => goTo(i));
     els.thumbs.appendChild(div);
-    pdf.getPage(i).then(async p => {
-      const vp = p.getViewport({ scale: 0.22 });
-      c.width = vp.width; c.height = vp.height;
-      await p.render({ canvasContext: c.getContext('2d'), viewport: vp }).promise;
-    }).catch(() => {});
+    // مصغرات كسولة: لا تُرسم إلا عند اقترابها من الشاشة (لا 300 صفحة دفعة واحدة)
+    thumbObserver.observe(div);
   }
   if (pdf.numPages > total) {
     const note = document.createElement('p');
@@ -314,10 +324,10 @@ async function search() {
   els.searchInfo.textContent = t('viewerSearching');
   els.searchResults.replaceChildren(); els.searchHead.hidden = false;
   els.sidebar.hidden = false;
-  const t = term.toLowerCase(); let found = 0;
+  const needle = term.toLowerCase(); let found = 0;
   for (let n = 1; n <= pdf.numPages; n++) {
     const text = await pageText(n).catch(() => '');
-    const idx = text.toLowerCase().indexOf(t);
+    const idx = text.toLowerCase().indexOf(needle);
     if (idx === -1) continue;
     found++;
     const a = document.createElement('a');
