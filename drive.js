@@ -674,15 +674,18 @@
   // أو من رابط Drive نفسه بعد التحقق من أصله، فلا تُفتح روابط غريبة.
   let quickMenuEl = null, quickMenuBtn = null;
   function itemUrl(item) {
+    // الاحتفاظ برابط Drive الأصلي بمعاملات الوصول إن وُجد وتحقق أصله
+    try {
+      const u = new URL(item?.href || '', location.href);
+      if ((u.origin === location.origin || u.origin === 'https://drive.google.com') &&
+          /\/(file\/d|drive\/folders|folders)\//.test(u.pathname)) return u.href;
+    } catch (e) {}
     const id = String(item?.id || '');
     const validId = /^[\w-]{10,}$/.test(id);
     if (item?.isFolder || /\/folders\//.test(item?.href || ''))
       return validId ? location.origin + '/drive/folders/' + id : '';
     if (validId) return 'https://drive.google.com/file/d/' + id + '/view';
-    try {
-      const u = new URL(item?.href || '', location.href);
-      return u.origin === location.origin || u.origin === 'https://drive.google.com' ? u.href : '';
-    } catch (e) { return ''; }
+    return '';
   }
   function quickToast(msg) {
     const prog = overlay?.querySelector('.mk-progress');

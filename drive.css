@@ -454,5 +454,5 @@ html.maktaba-skin [role="row"]:hover{background:rgba(0,199,198,.10)!important}
 #maktaba-overlay .mk-quick-item:hover:not(:disabled),#maktaba-overlay .mk-quick-item:focus-visible:not(:disabled){background:rgba(255,255,255,.13);outline:none}
 #maktaba-overlay .mk-quick-item:disabled{opacity:.45;cursor:not-allowed}
 
-# وضع التحديد: خانة التحديد أعلى البطاقة، فتنزل النقاط تحتها
+/* وضع التحديد: خانة التحديد أعلى البطاقة، فتنزل النقاط تحتها */
 #maktaba-overlay .mk-book-wrap:has(.mk-check-box) .mk-quick-btn{top:46px}
